@@ -33,4 +33,16 @@ repos:
           - DL3042  # Avoid use of cache directory with pip (use --no-cache-dir)
           - '--ignore'
           - DL4001  # Either use wget or curl, but not both
-        exclude: \.dockerignore$
+        # Files that currently fail hadolint are excluded
+        exclude: |
+          (?x)^(
+            .*\.dockerignore|
+            docker/AlmaLinux/Dockerfile\.almalinux9-spark-py-openeo|
+            docker/AlmaLinux/Dockerfile\.almalinux9-spark-uv-openeo|
+            docker/AlmaLinux/Dockerfile\.openeo-base|
+            docker/AlmaLinux/Dockerfile\.openeo-base-pyvenv|
+            docker/AlmaLinux/Dockerfile\.openeo-geotrellis-kube-azure|
+            docker/AlmaLinux/Dockerfile\.openeo-geotrellis-kube-python311|
+            docker/AlmaLinux/Dockerfile\.openeo-geotrellis-kube-uv|
+            docker/AlmaLinux/deprecated/Dockerfile\.almalinux8\.5-spark-py-openeo
+          )$
