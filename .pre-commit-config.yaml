@@ -21,5 +21,16 @@ repos:
     rev: v2.15.1
     hooks:
       - id: hadolint
-        # Config in .hadolint.yaml. Only enabled for these images for now.
-        files: ^docker/(example-stac-catalog|calrissian-default)/
+        # Keep "DL3002 warning: Last USER should not be root"
+        args:
+          - '--ignore'
+          - DL3003  # Use WORKDIR to switch to a directory
+          - '--ignore'
+          - DL3008  # Pin versions in apt-get install
+          - '--ignore'
+          - DL3018  # Pin versions in apk add
+          - '--ignore'
+          - DL3042  # Avoid use of cache directory with pip (use --no-cache-dir)
+          - '--ignore'
+          - DL4001  # Either use wget or curl, but not both
+        exclude: \.dockerignore$
