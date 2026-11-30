@@ -7,9 +7,7 @@ To release: add a `## <version>` section at the top, merge it, then push the git
 
 - Breaking: move `simple_stac_merge.py` and `sub_collection_maker.py` from `/data/` to `/usr/local/bin/` (on `PATH`),
   so `/data/` only contains the example STAC collection.
-  Call them by name, e.g. `baseCommand: simple_stac_merge.py` instead of `/data/simple_stac_merge.py`.
 - Run as non-root user `appuser` (UID 1001, GID 0) with home and working directory `/home/appuser`.
-- Pin `pystac` and `jsonschema` versions, to pass hadolint.
 
 ## 1.1.0
 

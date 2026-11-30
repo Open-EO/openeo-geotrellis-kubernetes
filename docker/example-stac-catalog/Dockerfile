@@ -9,7 +9,7 @@ RUN apt-get update \
  && apt-get upgrade -y \
  && rm -rf /var/lib/apt/lists/* \
  && pip uninstall -y wheel setuptools \
- && pip install --no-cache-dir pystac==1.16.1 jsonschema==4.26.0
+ && pip install --no-cache-dir "pystac>=1.15.0" jsonschema==4.23.0
 COPY --chmod=755 *.py /usr/local/bin/
 COPY collection.json openEO*.tif openEO*.json /data/
 
