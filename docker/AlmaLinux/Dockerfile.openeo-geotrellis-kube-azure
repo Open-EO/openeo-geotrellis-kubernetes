@@ -62,8 +62,13 @@ RUN adduser -u 18585 -d /opt/spark/work-dir spark && \
 
 # Preserve the base environment while resolving the driver's own Azure extra.
 # Spark supplies PySpark outside the venv; constrain its version explicitly too.
-RUN constraints=$(mktemp) && \
-    uv pip freeze --python /opt/venv/bin/python > "$constraints" && \
+# cryptography is left unpinned: the base image ships cryptography 51,
+# while every msal release (required by azure-identity) caps it at <51.
+# Remove this exclusion once msal supports cryptography 51.
+RUN constraints=$(mktemp) && frozen=$(mktemp) && \
+    uv pip freeze --python /opt/venv/bin/python > "$frozen" && \
+    grep -viE '^cryptography==' "$frozen" > "$constraints" && \
+    rm "$frozen" && \
     PYTHONPATH="$SPARK_HOME/python${PYTHONPATH:+:$PYTHONPATH}" /opt/venv/bin/python -c \
         'from importlib.metadata import version; print("pyspark==" + version("pyspark"))' >> "$constraints" && \
     backend_version=$(/opt/venv/bin/python -c \
