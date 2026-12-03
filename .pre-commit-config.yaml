@@ -17,3 +17,32 @@ repos:
     rev: v2.1.1
     hooks:
       - id: darker
+  - repo: https://github.com/AleksaC/hadolint-py
+    rev: v2.15.1
+    hooks:
+      - id: hadolint
+        # Keep "DL3002 warning: Last USER should not be root"
+        args:
+          - '--ignore'
+          - DL3003  # Use WORKDIR to switch to a directory
+          - '--ignore'
+          - DL3008  # Pin versions in apt-get install
+          - '--ignore'
+          - DL3018  # Pin versions in apk add
+          - '--ignore'
+          - DL3042  # Avoid use of cache directory with pip (use --no-cache-dir)
+          - '--ignore'
+          - DL4001  # Either use wget or curl, but not both
+        # Files that currently fail hadolint are excluded
+        exclude: |
+          (?x)^(
+            .*\.dockerignore|
+            docker/AlmaLinux/Dockerfile\.almalinux9-spark-py-openeo|
+            docker/AlmaLinux/Dockerfile\.almalinux9-spark-uv-openeo|
+            docker/AlmaLinux/Dockerfile\.openeo-base|
+            docker/AlmaLinux/Dockerfile\.openeo-base-pyvenv|
+            docker/AlmaLinux/Dockerfile\.openeo-geotrellis-kube-azure|
+            docker/AlmaLinux/Dockerfile\.openeo-geotrellis-kube-python311|
+            docker/AlmaLinux/Dockerfile\.openeo-geotrellis-kube-uv|
+            docker/AlmaLinux/deprecated/Dockerfile\.almalinux8\.5-spark-py-openeo
+          )$

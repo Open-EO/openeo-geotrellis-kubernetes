@@ -8,6 +8,10 @@ from pathlib import Path
 from typing import List
 
 containing_folder = Path(__file__).parent
+# In the Docker image, the script is in /usr/local/bin/ and the example STAC collection in /data/
+data_folder = (
+    Path("/data") if Path("/data/collection.json").exists() else containing_folder
+)
 
 
 def copy_matching_files(
@@ -32,8 +36,8 @@ def copy_matching_files(
 
 def main(argv: List[str]) -> None:
     print(f"Running sub_collection_maker with args: {argv}")
-    if containing_folder == Path.cwd():
-        output_folder = containing_folder / "tmp_sub_collection_output"
+    if data_folder == Path.cwd():
+        output_folder = data_folder / "tmp_sub_collection_output"
         print(
             "Warning: When running from CWL, cwd should be the output folder, "
             "and different than the source data folder. "
@@ -45,13 +49,13 @@ def main(argv: List[str]) -> None:
     target_folder = Path.cwd()
     request_date = argv[0]
 
-    copied_files = copy_matching_files(containing_folder, target_folder, request_date)
+    copied_files = copy_matching_files(data_folder, target_folder, request_date)
 
     # sleep to check if it runs in parallel:
     # import time
     # time.sleep(60)
 
-    collection_json = json.loads((containing_folder / "collection.json").read_text())
+    collection_json = json.loads((data_folder / "collection.json").read_text())
     copied_file_names = {f.name for f in copied_files}
     collection_json["links"] = [
         link
@@ -71,7 +75,7 @@ if __name__ == "__main__":
 
         logging.basicConfig(level=logging.DEBUG)
 
-        collection = Collection.from_file(str(containing_folder / "collection.json"))
+        collection = Collection.from_file(str(data_folder / "collection.json"))
         collection.validate_all()
         print("pystac validation successful")
     except Exception as e:
