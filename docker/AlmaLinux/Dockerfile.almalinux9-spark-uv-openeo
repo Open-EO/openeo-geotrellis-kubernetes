@@ -216,7 +216,7 @@ RUN dnf clean all && \
         hdf5 \
         gcc-c++ \
         unzip \
-        java-25-openjdk-headless \
+        java-21-openjdk-headless \
         krb5-workstation \
         krb5-libs \
         sssd-client \
