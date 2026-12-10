@@ -1,4 +1,4 @@
-#!/usr/bin/env cwltool
+#!/usr/bin/env -S cwltool --strict-memory-limit
 cwlVersion: v1.2
 class: CommandLineTool
 
